@@ -27,7 +27,7 @@ const Upload = () => {
         },
       };
 
-      const { data } = await axios.post('http://localhost:5000/api/upload', formData, config);
+      const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/api/upload`, formData, config);
       setUploadedUrl(data.url);
       setMessage('File Uploaded Successfully!');
       setLoading(false);

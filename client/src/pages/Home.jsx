@@ -36,7 +36,7 @@ const Home = () => {
           <motion.img
             src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&q=80"
             alt="Pharmaceutical Manufacturing"
-            className="w-full h-full object-cover opacity-30"
+            className="w-full h-full object-cover opacity-70"
             initial={{ scale: 1 }}
             animate={{ scale: 1.1 }}
             transition={{ duration: 20, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
@@ -265,52 +265,59 @@ const Home = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="flex overflow-x-auto space-x-8 pb-8 px-4 scrollbar-thin scrollbar-thumb-primary scrollbar-track-gray-100"
+            className="relative overflow-hidden w-full group py-4"
           >
-            {[
-              "https://tse1.mm.bing.net/th/id/OIP.KKR-riq2pbqrLG2SnuVDzAHaGL?pid=Api&P=0&h=180",
-              "https://medicaldialogues.in/h-upload/2022/09/08/185226-macleod.jpg",
-              "https://www.financialexpress.com/wp-content/uploads/2022/03/Adani-Wilmar-StartupTalky.jpg?w=1024",
-              "https://tse1.mm.bing.net/th/id/OIP.ODPX6hkUpZi6ZPO5aLUUjQAAAA?pid=Api&P=0&h=180",
-              "https://media.9curry.com/uploads/organization/image/1018/npcil.png",
-              "https://tse4.mm.bing.net/th/id/OIP.XSDX2XQjV6mVOZXeXSKl5AAAAA?pid=Api&P=0&h=180",
-              "https://tse1.mm.bing.net/th/id/OIP.dNHiysk3AYBq_03-5LlhGgAAAA?pid=Api&P=0&h=180",
-              "https://tricheminc.net/wp-content/uploads/2023/07/Trichem-Logo-e1690195388756.png",
-              "https://www.pioneerasia.com/images/logo.jpg",
-              "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202210/piramal_pharma_solutions_logo-sixteen_nine.jpg?size=948:533",
-              "https://www.kitten.co.in/wp-content/uploads/2022/11/kitten-logo.png",
-              "https://images.crunchbase.com/image/upload/c_lpad,h_256,w_256,f_auto,q_auto:eco,dpr_1/8423ab03a15e53dfac7e",
-              "https://companieslogo.com/img/orig/AARTIIND.NS_BIG-a639b073.png?t=1613409100",
-              "https://www.cphi-online.com/company/doshion-polyscience-pvt-ltd/c263294th_S.jpg",
-              "https://financesaathi.com/adm/uploads/_3951_21.jpg",
-              "http://sarvaraksha.com/wp-content/uploads/2020/10/clients-22-1.png",
-              "https://tse3.mm.bing.net/th/id/OIP.wc3Ij-mdRV-3Z1TWJXxTIAAAAA?pid=Api&P=0&h=180",
-              "https://tse3.mm.bing.net/th/id/OIP.bKDkwiT3NS-c93SfTmc0bgHaD9?pid=Api&P=0&h=180",
-              "https://tse1.mm.bing.net/th/id/OIP.h1ZMjGRLy5y4qJZfW8g_uQAAAA?pid=Api&P=0&h=180",
-              "https://www.cphi-online.com/company/june-enterprises-pvt-ltd/c268670img_XL.jpg",
-              "https://www.interveinresearchlabs.com/wp-content/uploads/2022/11/lupin-logo.png",
-              "https://img1.wsimg.com/isteam/ip/a25881b2-9029-43e6-aa27-9ff5691768cb/blob-0002.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=h:100,cg:true",
-              "https://tse3.mm.bing.net/th/id/OIP.puLNTykuJ0_vxhzPnS733AHaHa?pid=Api&P=0&h=180",
-              "https://tse3.mm.bing.net/th/id/OIP.kqTyBeU0t1NoCKnzSP6uhwAAAA?pid=Api&P=0&h=180",
-              "https://tse2.mm.bing.net/th/id/OIP.VjnfnKvOi1DzI4WPO9FlQAHaGu?pid=Api&P=0&h=180",
-              "https://www.equitybulls.com/equitybullsadmin/uploads/Parenteral%20Drugs%20India%20Limited%203.jpg",
-              "https://startupstorymedia.com/wp-content/uploads/2022/04/usbased01.jpg",
-              "https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/xmnx77ds48gmvhvotgk7",
-              "https://sivamintelugu.in/wp-content/uploads/2022/02/mangalam.jpg",
-              "https://tse3.mm.bing.net/th/id/OIP.iRs-AcXigR7kkFpfNtb-qQHaA_?pid=Api&P=0&h=180",
-              "https://tse3.mm.bing.net/th/id/OIP.sLDOxze1vRp_HozaH0w7zAHaCR?pid=Api&P=0&h=180",
-              "https://static.ambitionbox.com/alpha/company/photos/logos/vedant-dyestuff-and-intermediates.jpg",
-              "https://logowiki.net/wp-content/uploads/imgp/Naturex-Logo-1-9088.jpg",
-              "http://www.francoindian.com/images/giffonlogo3.png"
-            ].map((src, index) => (
-              <div key={index} className="flex-shrink-0 bg-white p-4 rounded-xl shadow-sm border border-gray-100 w-48 h-32 flex items-center justify-center hover:shadow-md transition-shadow">
-                <img
-                  src={src}
-                  alt={`Associate ${index + 1}`}
-                  className="max-w-full max-h-full object-contain transition-all duration-300 hover:scale-105"
-                />
-              </div>
-            ))}
+            <div className="flex w-max animate-marquee space-x-8 px-4 group-hover:[animation-play-state:paused]">
+              {/* Loop twice to create an infinite scrolling effect */}
+              {[0, 1].map((loopIndex) => (
+                <React.Fragment key={loopIndex}>
+                  {[
+                    "https://tse1.mm.bing.net/th/id/OIP.KKR-riq2pbqrLG2SnuVDzAHaGL?pid=Api&P=0&h=180",
+                    "https://medicaldialogues.in/h-upload/2022/09/08/185226-macleod.jpg",
+                    "https://www.financialexpress.com/wp-content/uploads/2022/03/Adani-Wilmar-StartupTalky.jpg?w=1024",
+                    "https://tse1.mm.bing.net/th/id/OIP.ODPX6hkUpZi6ZPO5aLUUjQAAAA?pid=Api&P=0&h=180",
+                    "https://media.9curry.com/uploads/organization/image/1018/npcil.png",
+                    "https://tse4.mm.bing.net/th/id/OIP.XSDX2XQjV6mVOZXeXSKl5AAAAA?pid=Api&P=0&h=180",
+                    "https://tse1.mm.bing.net/th/id/OIP.dNHiysk3AYBq_03-5LlhGgAAAA?pid=Api&P=0&h=180",
+                    "https://tricheminc.net/wp-content/uploads/2023/07/Trichem-Logo-e1690195388756.png",
+                    "https://www.pioneerasia.com/images/logo.jpg",
+                    "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202210/piramal_pharma_solutions_logo-sixteen_nine.jpg?size=948:533",
+                    "https://www.kitten.co.in/wp-content/uploads/2022/11/kitten-logo.png",
+                    "https://images.crunchbase.com/image/upload/c_lpad,h_256,w_256,f_auto,q_auto:eco,dpr_1/8423ab03a15e53dfac7e",
+                    "https://companieslogo.com/img/orig/AARTIIND.NS_BIG-a639b073.png?t=1613409100",
+                    "https://www.cphi-online.com/company/doshion-polyscience-pvt-ltd/c263294th_S.jpg",
+                    "https://financesaathi.com/adm/uploads/_3951_21.jpg",
+                    "http://sarvaraksha.com/wp-content/uploads/2020/10/clients-22-1.png",
+                    "https://tse3.mm.bing.net/th/id/OIP.wc3Ij-mdRV-3Z1TWJXxTIAAAAA?pid=Api&P=0&h=180",
+                    "https://tse3.mm.bing.net/th/id/OIP.bKDkwiT3NS-c93SfTmc0bgHaD9?pid=Api&P=0&h=180",
+                    "https://tse1.mm.bing.net/th/id/OIP.h1ZMjGRLy5y4qJZfW8g_uQAAAA?pid=Api&P=0&h=180",
+                    "https://www.cphi-online.com/company/june-enterprises-pvt-ltd/c268670img_XL.jpg",
+                    "https://www.interveinresearchlabs.com/wp-content/uploads/2022/11/lupin-logo.png",
+                    "https://img1.wsimg.com/isteam/ip/a25881b2-9029-43e6-aa27-9ff5691768cb/blob-0002.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=h:100,cg:true",
+                    "https://tse3.mm.bing.net/th/id/OIP.puLNTykuJ0_vxhzPnS733AHaHa?pid=Api&P=0&h=180",
+                    "https://tse3.mm.bing.net/th/id/OIP.kqTyBeU0t1NoCKnzSP6uhwAAAA?pid=Api&P=0&h=180",
+                    "https://tse2.mm.bing.net/th/id/OIP.VjnfnKvOi1DzI4WPO9FlQAHaGu?pid=Api&P=0&h=180",
+                    "https://www.equitybulls.com/equitybullsadmin/uploads/Parenteral%20Drugs%20India%20Limited%203.jpg",
+                    "https://startupstorymedia.com/wp-content/uploads/2022/04/usbased01.jpg",
+                    "https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/xmnx77ds48gmvhvotgk7",
+                    "https://sivamintelugu.in/wp-content/uploads/2022/02/mangalam.jpg",
+                    "https://tse3.mm.bing.net/th/id/OIP.iRs-AcXigR7kkFpfNtb-qQHaA_?pid=Api&P=0&h=180",
+                    "https://tse3.mm.bing.net/th/id/OIP.sLDOxze1vRp_HozaH0w7zAHaCR?pid=Api&P=0&h=180",
+                    "https://static.ambitionbox.com/alpha/company/photos/logos/vedant-dyestuff-and-intermediates.jpg",
+                    "https://logowiki.net/wp-content/uploads/imgp/Naturex-Logo-1-9088.jpg",
+                    "http://www.francoindian.com/images/giffonlogo3.png"
+                  ].map((src, index) => (
+                    <div key={`${loopIndex}-${index}`} className="flex-shrink-0 bg-white p-4 rounded-xl shadow-sm border border-gray-100 w-48 h-32 flex items-center justify-center hover:shadow-md transition-shadow">
+                      <img
+                        src={src}
+                        alt={`Associate ${index + 1}`}
+                        className="max-w-full max-h-full object-contain transition-all duration-300 hover:scale-105"
+                      />
+                    </div>
+                  ))}
+                </React.Fragment>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
